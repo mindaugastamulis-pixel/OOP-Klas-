@@ -1,0 +1,54 @@
+<?php
+class CollatzCalculator {
+    // Privatus kintamasis saugoti įvestą skaičių
+    private int $number;
+
+    // Konstruktoriumi galima iš karto perduoti pradinę reikšmę
+    public function __construct(int $number = 0) {
+        $this->number = $number;
+    }
+
+    // 1. Duomenų įvedimas (setter)
+    public function setNumber(int $number): void {
+        $this->number = $number;
+    }
+
+    // 2. Duomenų išvedimas (getter)
+    public function getNumber(): int {
+        return $this->number;
+    }
+
+    // 3. Skaičiavimas pagal formulę 3x+1
+    public function calculateStep(): int {
+        return 3 * $this->number + 1;
+    }
+
+    // 4. Pilna Collatz seka (kol pasiekiama 1)
+    public function generateSequence(): array {
+        $sequence = [];
+        $n = $this->number;
+        while ($n != 1) {
+            $sequence[] = $n;
+            if ($n % 2 == 0) {
+                $n = $n / 2;
+            } else {
+                $n = 3 * $n + 1;
+            }
+        }
+        $sequence[] = 1;
+        return $sequence;
+    }
+
+    // 5. Išvedimas į ekraną
+    public function printSequence(): void {
+        $sequence = $this->generateSequence();
+        echo "Collatz seka pradedant nuo {$this->number}: " . implode(" → ", $sequence) . PHP_EOL;
+    }
+}
+
+// Naudojimas:
+$calc = new CollatzCalculator();   // Sukuriame objektą
+$calc->setNumber(7);               // Įvedame duomenis
+echo "Įvestas skaičius: " . $calc->getNumber() . PHP_EOL; // Išvedame
+echo "Vienas žingsnis (3x+1): " . $calc->calculateStep() . PHP_EOL; // Skaičiavimas
+$calc->printSequence();            // Pilna seka
